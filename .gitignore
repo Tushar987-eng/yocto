@@ -1,0 +1,4 @@
+/aarch64--glibc--stable-2026.08-1/
+/aarch64--glibc--stable-2026.08-1.tar.xz
+*.o
+*.d

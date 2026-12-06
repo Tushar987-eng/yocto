@@ -1,0 +1,37 @@
+wget https://toolchains.bootlin.com/downloads/releases/toolchains/aarch64/tarballs/aarch64--glibc--stable-2026.08-1.tar.xz
+
+tar xf aarch64--glibc--stable-2026.08-1.tar.xz
+
+export PATH="$PWD/aarch64--glibc--stable-2026.08-1/bin:$PATH"
+
+export CROSS_COMPILE=aarch64-linux-
+
+cd hello-shared
+
+make clean
+
+make
+
+file hello
+
+file libmessage.so
+
+aarch64-linux-readelf -d hello
+
+aarch64-linux-readelf -d hello | grep NEEDED
+
+aarch64-linux-readelf -d libmessage.so | grep NEEDED
+
+aarch64-linux-readelf -l hello
+
+aarch64-linux-readelf -l libmessage.so
+
+aarch64-linux-readelf -s hello | grep -E "print_message"
+
+aarch64-linux-readelf -s libmessage.so | grep -E "print_message"
+
+##################### OPTIONAL : QEMU RUN #############################################
+
+sudo apt install qemu-user
+
+qemu-aarch64 -L ~/Downloads/yocto/aarch64--glibc--stable-2026.08-1/aarch64-buildroot-linux-gnu/sysroot ./hello
